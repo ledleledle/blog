@@ -1,99 +1,104 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>kubernetes-dashboard on Leon's Blog</title><link>https://blog.leonprasetya.my.id/tags/kubernetes-dashboard/</link><description>Recent content in kubernetes-dashboard on Leon's Blog</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 20 Jan 2021 01:18:22 +0700</lastBuildDate><atom:link href="https://blog.leonprasetya.my.id/tags/kubernetes-dashboard/index.xml" rel="self" type="application/rss+xml"/><item><title>High Availability (HA) Rancher Installation with Docker</title><link>https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/</link><pubDate>Wed, 20 Jan 2021 01:18:22 +0700</pubDate><guid>https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/</guid><description>&lt;img src="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/index.png" alt="Featured image of post High Availability (HA) Rancher Installation with Docker" />&lt;p>Setelah sebelumnya saya telah membahas tentang Provisioning Server hingga membuat Kubernetes Cluster. Kali ini saya ingin membahas tentang Kubernetes Dashboard yang menawarkan kemudahan dalam membuat Cluster yaitu &lt;strong>Rancher&lt;/strong>. Pokoknya requirement pada artikel kali ini hanyalah &lt;strong>Docker&lt;/strong> dan kopi (prosesnya lumayan lama). Penasaran? Langsung saja kita bahas&amp;hellip;&lt;/p>
-&lt;p>Seperti biasa, untuk tujuan praktek siapkan 3 instance, jika tidak tahu caranya kalian bisa liat pada artikel saya sebelumnya tentang &lt;a class="link" href="../setup-kubernetes-cluster-pada-aws-educate-mulai-dari-penyiapan-server-sampai-selesai" >Provisioning Server&lt;/a>. 1 untuk &lt;strong>control plane &amp;amp; etcd&lt;/strong> dan 2 untuk &lt;strong>worker&lt;/strong>. Jadi konsepnya kita install 1 control plane, pada control plane kita bisa membuat &lt;strong>Custom Cluster&lt;/strong>, disana kita akan diberikan command untuk mengkonfirmasi instance yang akan masuk kedalam Cluster (hampir mirip dengan kubeadm).&lt;/p>
-&lt;p>Okay&amp;hellip; mari kita install Docker. Disini saya menggunakan &lt;strong>Ubuntu Server 18.04&lt;/strong>. Untuk installasi Docker dapat kalian baca &lt;a class="link" href="https://docs.docker.com/engine/install/ubuntu" target="_blank" rel="noopener"
->disini&lt;/a>. Pastikan kalian install disemua server, karena semuanya akan dijalankan melalui Docker.&lt;/p>
-&lt;p>Setelah Docker terinstall, langkah selanjutnya yaitu membuat container untuk Control Plane Rancher. Masukkan perintah dibawah. &lt;strong>Saya pakai versi 2.4.6 yang stabil&lt;/strong>.&lt;/p>
-&lt;div class="highlight">&lt;div class="chroma">
-&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
-&lt;/span>&lt;span class="lnt">2
-&lt;/span>&lt;span class="lnt">3
-&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
-&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">docker run -d --restart&lt;span class="o">=&lt;/span>unless-stopped &lt;span class="se">\
-&lt;/span>&lt;span class="se">&lt;/span> -p 80:80 -p 443:443 &lt;span class="se">\
-&lt;/span>&lt;span class="se">&lt;/span> rancher/rancher:v2.4.6
-&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
-&lt;/div>
-&lt;/div>&lt;p>Masuk melalui browser dengan alamat &lt;a class="link" href="https://%3cip-public%3e" target="_blank" rel="noopener"
->https://&lt;!-- raw HTML omitted -->&lt;/a>. &lt;em>By default&lt;/em> Rancher akan berjalan pada port 80 dan 443. Jadi siapkan SSL atau kalian akan mendapatkan error seperti gambar dibawah.&lt;/p>
-&lt;p>&lt;img src="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/1.png"
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kubernetes-Dashboard on Leon's Blog</title><link>https://blog.leonprasetya.my.id/tags/kubernetes-dashboard/</link><description>Recent content in Kubernetes-Dashboard on Leon's Blog</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 20 Jan 2021 01:18:22 +0700</lastBuildDate><atom:link href="https://blog.leonprasetya.my.id/tags/kubernetes-dashboard/index.xml" rel="self" type="application/rss+xml"/><item><title>High Availability (HA) Rancher Installation with Docker</title><link>https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/</link><pubDate>Wed, 20 Jan 2021 01:18:22 +0700</pubDate><guid>https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/</guid><description>&lt;img src="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/index.png" alt="Featured image of post High Availability (HA) Rancher Installation with Docker" /&gt;&lt;p&gt;Setelah sebelumnya saya telah membahas tentang Provisioning Server hingga membuat Kubernetes Cluster. Kali ini saya ingin membahas tentang Kubernetes Dashboard yang menawarkan kemudahan dalam membuat Cluster yaitu &lt;strong&gt;Rancher&lt;/strong&gt;. Pokoknya requirement pada artikel kali ini hanyalah &lt;strong&gt;Docker&lt;/strong&gt; dan kopi (prosesnya lumayan lama). Penasaran? Langsung saja kita bahas&amp;hellip;&lt;/p&gt;
+&lt;p&gt;Seperti biasa, untuk tujuan praktek siapkan 3 instance, jika tidak tahu caranya kalian bisa liat pada artikel saya sebelumnya tentang &lt;a class="link" href="../setup-kubernetes-cluster-pada-aws-educate-mulai-dari-penyiapan-server-sampai-selesai" &gt;Provisioning Server&lt;/a&gt;. 1 untuk &lt;strong&gt;control plane &amp;amp; etcd&lt;/strong&gt; dan 2 untuk &lt;strong&gt;worker&lt;/strong&gt;. Jadi konsepnya kita install 1 control plane, pada control plane kita bisa membuat &lt;strong&gt;Custom Cluster&lt;/strong&gt;, disana kita akan diberikan command untuk mengkonfirmasi instance yang akan masuk kedalam Cluster (hampir mirip dengan kubeadm).&lt;/p&gt;
+&lt;p&gt;Okay&amp;hellip; mari kita install Docker. Disini saya menggunakan &lt;strong&gt;Ubuntu Server 18.04&lt;/strong&gt;. Untuk installasi Docker dapat kalian baca &lt;a class="link" href="https://docs.docker.com/engine/install/ubuntu" target="_blank" rel="noopener"
+&gt;disini&lt;/a&gt;. Pastikan kalian install disemua server, karena semuanya akan dijalankan melalui Docker.&lt;/p&gt;
+&lt;p&gt;Setelah Docker terinstall, langkah selanjutnya yaitu membuat container untuk Control Plane Rancher. Masukkan perintah dibawah. &lt;strong&gt;Saya pakai versi 2.4.6 yang stabil&lt;/strong&gt;.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;docker run -d --restart&lt;span class="o"&gt;=&lt;/span&gt;unless-stopped &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -p 80:80 -p 443:443 &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; rancher/rancher:v2.4.6
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Masuk melalui browser dengan alamat &lt;code&gt;https://IP-ADDRESS&lt;/code&gt;. &lt;em&gt;By default&lt;/em&gt; Rancher akan berjalan pada port 80 dan 443. Jadi siapkan SSL atau kalian akan mendapatkan error seperti gambar dibawah.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/1.png"
 width="931"
 height="417"
-srcset="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/1_hu4626a47fdf933f29e7e0efe3c492bbe0_61997_480x0_resize_box_3.png 480w, https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/1_hu4626a47fdf933f29e7e0efe3c492bbe0_61997_1024x0_resize_box_3.png 1024w"
+srcset="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/1_hu_feabda4720dfeeae.png 480w, https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/1_hu_ea82adcf2d9acb88.png 1024w"
 loading="lazy"
 alt="Error Security"
 class="gallery-image"
 data-flex-grow="223"
 data-flex-basis="535px"
->&lt;/p>
-&lt;p>Sebenarnya mendapat error seperti ini pun Rancher masih dapat digunakan. Jadi jangan panik dulu. Masukkan password baru untuk Rancher kalian, setelah itu kita akan diarahkan pada Dashboard Rancher.&lt;/p>
-&lt;p>&lt;img src="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/2.png"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;Sebenarnya mendapat error seperti ini pun Rancher masih dapat digunakan. Jadi jangan panik dulu. Masukkan password baru untuk Rancher kalian, setelah itu kita akan diarahkan pada Dashboard Rancher.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/2.png"
 width="1307"
 height="622"
-srcset="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/2_hu07682d94fc32e9ff095e8c231ef9a0ce_40955_480x0_resize_box_3.png 480w, https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/2_hu07682d94fc32e9ff095e8c231ef9a0ce_40955_1024x0_resize_box_3.png 1024w"
+srcset="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/2_hu_8009e39935aa9e68.png 480w, https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/2_hu_be85479f8f9cfc83.png 1024w"
 loading="lazy"
 alt="Rancher Dashboard"
 class="gallery-image"
 data-flex-grow="210"
 data-flex-basis="504px"
->&lt;/p>
-&lt;p>Untuk membuat Cluster baru, klik pada &lt;strong>Add Cluster &amp;gt; Existing Nodes&lt;/strong>. Sebenarnya ada banyak pilihan, namun karena kita sudah membuat instance sebelumnya jadi kita akan menggunakan Menu &lt;strong>Existing Nodes&lt;/strong>.&lt;/p>
-&lt;p>Hal-hal yang saya gunakan saat membuat Cluster Baru :&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Cluster Name&lt;/strong> : Terserah kalian&lt;/li>
-&lt;li>&lt;strong>Kubernetes Version&lt;/strong> : Sesuai kebutuhan (saya menggunakan yang terbaru)&lt;/li>
-&lt;li>&lt;strong>Network Provider&lt;/strong> : Sesuai kebutuhan juga (saya menggunakan &lt;strong>Weave&lt;/strong>)&lt;/li>
-&lt;li>&lt;strong>Cloud Provider&lt;/strong> : None&lt;/li>
-&lt;/ul>
-&lt;p>Setelah semua yang diatas telah diisi, langkah selanjutnya yaitu melakukan inisialisasi role pada instance kita. Disini kita akan mendapatkan pilihan role untuk Cluster kita, dan nantinya kita akan diberikan perintah (Docker command) yang harus dijalankan pada setiap instance kita.&lt;/p>
-&lt;p>Pertama kita membuat &lt;strong>etcd &amp;amp; control-plane&lt;/strong> node terlebih dahulu.&lt;/p>
-&lt;p>&lt;img src="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/3.png"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;Untuk membuat Cluster baru, klik pada &lt;strong&gt;Add Cluster &amp;gt; Existing Nodes&lt;/strong&gt;. Sebenarnya ada banyak pilihan, namun karena kita sudah membuat instance sebelumnya jadi kita akan menggunakan Menu &lt;strong&gt;Existing Nodes&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Hal-hal yang saya gunakan saat membuat Cluster Baru :&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Cluster Name&lt;/strong&gt; : Terserah kalian&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kubernetes Version&lt;/strong&gt; : Sesuai kebutuhan (saya menggunakan yang terbaru)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Network Provider&lt;/strong&gt; : Sesuai kebutuhan juga (saya menggunakan &lt;strong&gt;Weave&lt;/strong&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cloud Provider&lt;/strong&gt; : None&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Setelah semua yang diatas telah diisi, langkah selanjutnya yaitu melakukan inisialisasi role pada instance kita. Disini kita akan mendapatkan pilihan role untuk Cluster kita, dan nantinya kita akan diberikan perintah (Docker command) yang harus dijalankan pada setiap instance kita.&lt;/p&gt;
+&lt;p&gt;Pertama kita membuat &lt;strong&gt;etcd &amp;amp; control-plane&lt;/strong&gt; node terlebih dahulu.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/3.png"
 width="1256"
 height="574"
-srcset="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/3_hu3e1ba5b7f1533172d9dd743e22e42ca6_77793_480x0_resize_box_3.png 480w, https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/3_hu3e1ba5b7f1533172d9dd743e22e42ca6_77793_1024x0_resize_box_3.png 1024w"
+srcset="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/3_hu_f025751fd94c4db5.png 480w, https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/3_hu_c2ec228ea68727d5.png 1024w"
 loading="lazy"
 alt="etcd &amp; control-plane node"
 class="gallery-image"
 data-flex-grow="218"
 data-flex-basis="525px"
->&lt;/p>
-&lt;p>Lalu buat juga untuk &lt;strong>worker&lt;/strong> node.&lt;/p>
-&lt;p>&lt;img src="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/4.png"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;Lalu buat juga untuk &lt;strong&gt;worker&lt;/strong&gt; node.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/4.png"
 width="1273"
 height="489"
-srcset="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/4_huca8b09d5cdbf68c2e1c82038a11f09a4_74275_480x0_resize_box_3.png 480w, https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/4_huca8b09d5cdbf68c2e1c82038a11f09a4_74275_1024x0_resize_box_3.png 1024w"
+srcset="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/4_hu_a3d841e67d04c84.png 480w, https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/4_hu_1ae6b58281d8e076.png 1024w"
 loading="lazy"
 alt="worker nodes"
 class="gallery-image"
 data-flex-grow="260"
 data-flex-basis="624px"
->&lt;/p>
-&lt;p>Copy &amp;amp; Paste Command yang diberikan oleh Rancher kesetiap Instances dan tunggu sekitar 10 sampai 15 menit agar Cluster benar-benar dapat digunakan, Rancher akan secara otomatis menyiapkan Kubernetes Cluster untuk anda. Selama &lt;strong>Provisioning&lt;/strong>, memang ada logs error. Tapi jangan panik, memang di &lt;strong>Rancher&lt;/strong> warnanya begini.&lt;/p>
-&lt;p>&lt;img src="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/5.png"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;Copy &amp;amp; Paste Command yang diberikan oleh Rancher kesetiap Instances dan tunggu sekitar 10 sampai 15 menit agar Cluster benar-benar dapat digunakan, Rancher akan secara otomatis menyiapkan Kubernetes Cluster untuk anda. Selama &lt;strong&gt;Provisioning&lt;/strong&gt;, memang ada logs error. Tapi jangan panik, memang di &lt;strong&gt;Rancher&lt;/strong&gt; warnanya begini.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/5.png"
 width="1249"
 height="209"
-srcset="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/5_huf6f1f9d5dcd1668051bd10e1fae30ff4_18349_480x0_resize_box_3.png 480w, https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/5_huf6f1f9d5dcd1668051bd10e1fae30ff4_18349_1024x0_resize_box_3.png 1024w"
+srcset="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/5_hu_83b9f9d9e8c3d812.png 480w, https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/5_hu_167ee9ba03c35be8.png 1024w"
 loading="lazy"
 alt="Provisioning Cluster"
 class="gallery-image"
 data-flex-grow="597"
 data-flex-basis="1434px"
->&lt;/p>
-&lt;p>Jika Provisioning sudah, akan ada info bahwa status cluster adalah &lt;strong>Active&lt;/strong>.&lt;/p>
-&lt;p>&lt;img src="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/6.png"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;Jika Provisioning sudah, akan ada info bahwa status cluster adalah &lt;strong&gt;Active&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/6.png"
 width="1288"
 height="322"
-srcset="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/6_huc12b03d8596e0055ee03ba7c28740abc_32049_480x0_resize_box_3.png 480w, https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/6_huc12b03d8596e0055ee03ba7c28740abc_32049_1024x0_resize_box_3.png 1024w"
+srcset="https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/6_hu_3c4ff8f8d2b98fda.png 480w, https://blog.leonprasetya.my.id/p/high-availability-ha-rancher-installation-with-docker/6_hu_76ae2d567c34ecb1.png 1024w"
 loading="lazy"
 alt="Cluster Active"
 class="gallery-image"
 data-flex-grow="400"
 data-flex-basis="960px"
->&lt;/p>
-&lt;p>Nah itu tadi cara installasi High Availability (HA) Rancher menggunakan Docker. Kita akan eksplorasi lagi tentang Rancher selanjutnya, untuk sekarang saya sudahi dulu. Sekian dan terimakasih.&lt;/p>
-&lt;h3 id="referensi">Referensi&lt;/h3>
-&lt;ul>
-&lt;li>&lt;a class="link" href="https://rancher.com/docs/rancher/v2.x/en" target="_blank" rel="noopener"
->https://rancher.com/docs/rancher/v2.x/en&lt;/a>&lt;/li>
-&lt;/ul></description></item></channel></rss>
+&gt;
+&lt;/p&gt;
+&lt;p&gt;Nah itu tadi cara installasi High Availability (HA) Rancher menggunakan Docker. Kita akan eksplorasi lagi tentang Rancher selanjutnya, untuk sekarang saya sudahi dulu. Sekian dan terimakasih.&lt;/p&gt;
+&lt;h3 id="referensi"&gt;Referensi&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a class="link" href="https://rancher.com/docs/rancher/v2.x/en" target="_blank" rel="noopener"
+&gt;https://rancher.com/docs/rancher/v2.x/en&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</description></item></channel></rss>

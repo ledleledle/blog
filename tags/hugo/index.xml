@@ -1,180 +1,186 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>hugo on Leon's Blog</title><link>https://blog.leonprasetya.my.id/tags/hugo/</link><description>Recent content in hugo on Leon's Blog</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 29 Apr 2020 00:16:59 +0700</lastBuildDate><atom:link href="https://blog.leonprasetya.my.id/tags/hugo/index.xml" rel="self" type="application/rss+xml"/><item><title>Host Website Hugo di Github</title><link>https://blog.leonprasetya.my.id/p/host-website-hugo-di-github/</link><pubDate>Wed, 29 Apr 2020 00:16:59 +0700</pubDate><guid>https://blog.leonprasetya.my.id/p/host-website-hugo-di-github/</guid><description>&lt;img src="https://blog.leonprasetya.my.id/p/host-website-hugo-di-github/hugo.png" alt="Featured image of post Host Website Hugo di Github" />&lt;p>Sebelumnya saya telah membuat tutorial &lt;a class="link" href="../how-i-made-hugo" >How I Made Hugo Blog&lt;/a>. Ini lanjutan yang telah saya janjikan. Dan maaf saya sekarang pakai Bahasa Indonesia, karena ternyata setelah saya membuat postingan tersebut ternyata Bahasa Inggris saya masih kacau dan terlihat di postingan sebelumnya bahasanya kacau sekali (jadi malu). Yah tidak usah basa-basi lagi.&lt;/p>
-&lt;h1 id="tutorial">Tutorial&lt;/h1>
-&lt;h3 id="1-generate-static-files">1. Generate Static Files&lt;/h3>
-&lt;p>Jika sebelumnya kita hanya menjalankan server local dengan perintah &lt;code>hugo server&lt;/code>. Sekarang kita akan meng-generate file statis dengan perintah &lt;code>hugo --minify&lt;/code>. Perintah tersebut akan menjadikan tulisan dan tema yang kalian buat menjadi file statis yang bisa kalian temui di folder &lt;code>public&lt;/code>.&lt;/p>
-&lt;h3 id="2-buat-repo-github">2. Buat Repo Github&lt;/h3>
-&lt;p>Kita pakai cara mudah saja. Yaitu, pada browser kita buat repo di &lt;a class="link" href="https://github.com/new" target="_blank" rel="noopener"
->Github&lt;/a>. Nama repo terserah kalian, buat tanpa &lt;code>README&lt;/code>.&lt;/p>
-&lt;p>Setelah repo dibuat, disana terdapat tutorialnya tentang cara membuat repository di command line kalian.&lt;/p>
-&lt;p>Langsung buka terminal, masuk ke folder &lt;code>blog&lt;/code> kalian dan langsung menuju folder &lt;code>public&lt;/code>&lt;/p>
-&lt;div class="highlight">&lt;div class="chroma">
-&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
-&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
-&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code class="language-fallback" data-lang="fallback">cd blog/public
-&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
-&lt;/div>
-&lt;/div>&lt;p>Lalu inisiasi repo github yang telah dibuat tadi.&lt;/p>
-&lt;div class="highlight">&lt;div class="chroma">
-&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
-&lt;/span>&lt;span class="lnt">2
-&lt;/span>&lt;span class="lnt">3
-&lt;/span>&lt;span class="lnt">4
-&lt;/span>&lt;span class="lnt">5
-&lt;/span>&lt;span class="lnt">6
-&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
-&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">git init
-git commit -m &lt;span class="s2">&amp;#34;first commit blog&amp;#34;&lt;/span>
-git remote add origin https://github.com/&amp;lt;your_username&amp;gt;/nama_repo.git
-git push -u origin master
-&lt;span class="c1"># ganti username dan nama_repo dengan milik kalian masing-masing&lt;/span>
-&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
-&lt;/div>
-&lt;/div>&lt;p>Setelah proses push berhasil, kembali buka browser kalian, lalu menuju Setting repository kalian. Scroll kebawah sampai menemukan tulisan &lt;strong>Github Pages&lt;/strong>. Klik pada &lt;code>menu dropdown&lt;/code> &lt;strong>None&lt;/strong>. Lalu kill branch yang kalian inginkan, dalam case ini, tadi kita pakai &lt;code>master branch&lt;/code>. Jadi klik itu saja (seperti gambar dibawah).&lt;/p>
-&lt;p>&lt;img src="https://blog.leonprasetya.my.id/p/host-website-hugo-di-github/github-page.png"
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Hugo on Leon's Blog</title><link>https://blog.leonprasetya.my.id/tags/hugo/</link><description>Recent content in Hugo on Leon's Blog</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 29 Apr 2020 00:16:59 +0700</lastBuildDate><atom:link href="https://blog.leonprasetya.my.id/tags/hugo/index.xml" rel="self" type="application/rss+xml"/><item><title>Host Website Hugo di Github</title><link>https://blog.leonprasetya.my.id/p/host-website-hugo-di-github/</link><pubDate>Wed, 29 Apr 2020 00:16:59 +0700</pubDate><guid>https://blog.leonprasetya.my.id/p/host-website-hugo-di-github/</guid><description>&lt;img src="https://blog.leonprasetya.my.id/p/host-website-hugo-di-github/hugo.png" alt="Featured image of post Host Website Hugo di Github" /&gt;&lt;p&gt;Sebelumnya saya telah membuat tutorial &lt;a class="link" href="../how-i-made-hugo" &gt;How I Made Hugo Blog&lt;/a&gt;. Ini lanjutan yang telah saya janjikan. Dan maaf saya sekarang pakai Bahasa Indonesia, karena ternyata setelah saya membuat postingan tersebut ternyata Bahasa Inggris saya masih kacau dan terlihat di postingan sebelumnya bahasanya kacau sekali (jadi malu). Yah tidak usah basa-basi lagi.&lt;/p&gt;
+&lt;h1 id="tutorial"&gt;Tutorial&lt;/h1&gt;
+&lt;h3 id="1-generate-static-files"&gt;1. Generate Static Files&lt;/h3&gt;
+&lt;p&gt;Jika sebelumnya kita hanya menjalankan server local dengan perintah &lt;code&gt;hugo server&lt;/code&gt;. Sekarang kita akan meng-generate file statis dengan perintah &lt;code&gt;hugo --minify&lt;/code&gt;. Perintah tersebut akan menjadikan tulisan dan tema yang kalian buat menjadi file statis yang bisa kalian temui di folder &lt;code&gt;public&lt;/code&gt;.&lt;/p&gt;
+&lt;h3 id="2-buat-repo-github"&gt;2. Buat Repo Github&lt;/h3&gt;
+&lt;p&gt;Kita pakai cara mudah saja. Yaitu, pada browser kita buat repo di &lt;a class="link" href="https://github.com/new" target="_blank" rel="noopener"
+&gt;Github&lt;/a&gt;. Nama repo terserah kalian, buat tanpa &lt;code&gt;README&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Setelah repo dibuat, disana terdapat tutorialnya tentang cara membuat repository di command line kalian.&lt;/p&gt;
+&lt;p&gt;Langsung buka terminal, masuk ke folder &lt;code&gt;blog&lt;/code&gt; kalian dan langsung menuju folder &lt;code&gt;public&lt;/code&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cd blog/public
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Lalu inisiasi repo github yang telah dibuat tadi.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git init
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git commit -m &lt;span class="s2"&gt;&amp;#34;first commit blog&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git remote add origin https://github.com/&amp;lt;your_username&amp;gt;/nama_repo.git
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git push -u origin master
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# ganti username dan nama_repo dengan milik kalian masing-masing&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Setelah proses push berhasil, kembali buka browser kalian, lalu menuju Setting repository kalian. Scroll kebawah sampai menemukan tulisan &lt;strong&gt;Github Pages&lt;/strong&gt;. Klik pada &lt;code&gt;menu dropdown&lt;/code&gt; &lt;strong&gt;None&lt;/strong&gt;. Lalu kill branch yang kalian inginkan, dalam case ini, tadi kita pakai &lt;code&gt;master branch&lt;/code&gt;. Jadi klik itu saja (seperti gambar dibawah).&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://blog.leonprasetya.my.id/p/host-website-hugo-di-github/github-page.png"
 width="809"
 height="441"
-srcset="https://blog.leonprasetya.my.id/p/host-website-hugo-di-github/github-page_hufe445cd6a3dd9be53caa3abb7b6d90c5_50031_480x0_resize_box_3.png 480w, https://blog.leonprasetya.my.id/p/host-website-hugo-di-github/github-page_hufe445cd6a3dd9be53caa3abb7b6d90c5_50031_1024x0_resize_box_3.png 1024w"
+srcset="https://blog.leonprasetya.my.id/p/host-website-hugo-di-github/github-page_hu_23b7a4c8d5c6339b.png 480w, https://blog.leonprasetya.my.id/p/host-website-hugo-di-github/github-page_hu_637f893600f184d1.png 1024w"
 loading="lazy"
 alt="Github Page"
 class="gallery-image"
 data-flex-grow="183"
 data-flex-basis="440px"
->&lt;/p>
-&lt;p>Dan website kalian sudah mengudara di internet.&lt;/p>
-&lt;p>Karena blog ini berfokus pada DevOps, tidak enak rasanya jika harus melakukan perintah berulang-ulang setiap akan melakukan post artikel baru. Selanjutnya saya akan membahas tentang CI/CD pada Github Actions untuk hosting Hugo&amp;hellip;&lt;/p></description></item><item><title>How I Made Hugo Blog</title><link>https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/</link><pubDate>Fri, 24 Apr 2020 00:16:59 +0700</pubDate><guid>https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/</guid><description>&lt;img src="https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/hugo.png" alt="Featured image of post How I Made Hugo Blog" />&lt;h1 id="intro">Intro&lt;/h1>
-&lt;p>Hey guys, i’ll teach you how to made blog with hugo. First i’ll explain a bit about hugo, Hugo is a fast and modern static site generator written in Go language, so basically you don’t need some back-end code. You just install it, made a content, then generate your html code. Simple enought right. So let’s jump to tutorial.&lt;/p>
-&lt;h1 id="specification-and-requirements">Specification and requirements&lt;/h1>
-&lt;p>First, i use Arch Linux Distros, the installation maybe a bit differ, but others absolutelly same. Make sure your repository always up to date.&lt;/p>
-&lt;div class="highlight">&lt;div class="chroma">
-&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
-&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
-&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code class="language-fallback" data-lang="fallback">sudo pacman -Syu hugo
-&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
-&lt;/div>
-&lt;/div>&lt;p>If you use other distros, you can check a link here &lt;a class="link" href="https://gohugo.io/getting-started/installing/" target="_blank" rel="noopener"
->Hugo Installation Guide&lt;/a>&lt;/p>
-&lt;h1 id="tutorial">Tutorial&lt;/h1>
-&lt;p>Okay.. i assume you’re already install Hugo, once Hugo installed, you can create a Hugo sites by running.&lt;/p>
-&lt;div class="highlight">&lt;div class="chroma">
-&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
-&lt;/span>&lt;span class="lnt">2
-&lt;/span>&lt;span class="lnt">3
-&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
-&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">hugo new site blog
-&lt;span class="c1">#replace blog with the name you want&lt;/span>
-&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
-&lt;/div>
-&lt;/div>&lt;p>Then go to your site directory.&lt;/p>
-&lt;div class="highlight">&lt;div class="chroma">
-&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
-&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
-&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code class="language-fallback" data-lang="fallback">cd blog
-&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
-&lt;/div>
-&lt;/div>&lt;p>So… Next we need template. Find one at &lt;a class="link" href="https://themes.gohugo.io/" target="_blank" rel="noopener"
->Official Hugo Website Here&lt;/a>. There are many choices, choose the one you like. For example i choose &lt;a class="link" href="https://themes.gohugo.io/hugo.386/" target="_blank" rel="noopener"
->Hugo.386&lt;/a>. Download theme using &lt;code>git&lt;/code>.&lt;/p>
-&lt;div class="highlight">&lt;div class="chroma">
-&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
-&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
-&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">git submodule add https://gitlab.com/maxlefou/hugo.386 themes/hugo.386
-&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
-&lt;/div>
-&lt;/div>&lt;p>&lt;strong>If you facing error&lt;/strong> like this.&lt;/p>
-&lt;div class="highlight">&lt;div class="chroma">
-&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
-&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
-&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code class="language-fallback" data-lang="fallback">fatal: not a git repository (or any of the parent directories): .git
-&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
-&lt;/div>
-&lt;/div>&lt;p>Try &lt;code>git init&lt;/code> to your main folder. Then run command &lt;code>git submodule&lt;/code> again.&lt;/p>
-&lt;p>Then go to &lt;code>themes/hugo.386/exampleSite&lt;/code>. There are examples that you can use.&lt;/p>
-&lt;p>&lt;img src="https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/1.png"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;Dan website kalian sudah mengudara di internet.&lt;/p&gt;
+&lt;p&gt;Karena blog ini berfokus pada DevOps, tidak enak rasanya jika harus melakukan perintah berulang-ulang setiap akan melakukan post artikel baru. Selanjutnya saya akan membahas tentang CI/CD pada Github Actions untuk hosting Hugo&amp;hellip;&lt;/p&gt;</description></item><item><title>How I Made Hugo Blog</title><link>https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/</link><pubDate>Fri, 24 Apr 2020 00:16:59 +0700</pubDate><guid>https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/</guid><description>&lt;img src="https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/hugo.png" alt="Featured image of post How I Made Hugo Blog" /&gt;&lt;h1 id="intro"&gt;Intro&lt;/h1&gt;
+&lt;p&gt;Hey guys, i’ll teach you how to made blog with hugo. First i’ll explain a bit about hugo, Hugo is a fast and modern static site generator written in Go language, so basically you don’t need some back-end code. You just install it, made a content, then generate your html code. Simple enought right. So let’s jump to tutorial.&lt;/p&gt;
+&lt;h1 id="specification-and-requirements"&gt;Specification and requirements&lt;/h1&gt;
+&lt;p&gt;First, i use Arch Linux Distros, the installation maybe a bit differ, but others absolutelly same. Make sure your repository always up to date.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo pacman -Syu hugo
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;If you use other distros, you can check a link here &lt;a class="link" href="https://gohugo.io/getting-started/installing/" target="_blank" rel="noopener"
+&gt;Hugo Installation Guide&lt;/a&gt;&lt;/p&gt;
+&lt;h1 id="tutorial"&gt;Tutorial&lt;/h1&gt;
+&lt;p&gt;Okay.. i assume you’re already install Hugo, once Hugo installed, you can create a Hugo sites by running.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;hugo new site blog
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;#replace blog with the name you want&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Then go to your site directory.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cd blog
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;So… Next we need template. Find one at &lt;a class="link" href="https://themes.gohugo.io/" target="_blank" rel="noopener"
+&gt;Official Hugo Website Here&lt;/a&gt;. There are many choices, choose the one you like. For example i choose &lt;a class="link" href="https://themes.gohugo.io/hugo.386/" target="_blank" rel="noopener"
+&gt;Hugo.386&lt;/a&gt;. Download theme using &lt;code&gt;git&lt;/code&gt;.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git submodule add https://gitlab.com/maxlefou/hugo.386 themes/hugo.386
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;strong&gt;If you facing error&lt;/strong&gt; like this.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;fatal: not a git repository (or any of the parent directories): .git
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Try &lt;code&gt;git init&lt;/code&gt; to your main folder. Then run command &lt;code&gt;git submodule&lt;/code&gt; again.&lt;/p&gt;
+&lt;p&gt;Then go to &lt;code&gt;themes/hugo.386/exampleSite&lt;/code&gt;. There are examples that you can use.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/1.png"
 width="554"
 height="362"
-srcset="https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/1_hu85656466da718dbb424d1aea83143842_21409_480x0_resize_box_3.png 480w, https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/1_hu85656466da718dbb424d1aea83143842_21409_1024x0_resize_box_3.png 1024w"
+srcset="https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/1_hu_9bc28bd3d5705b72.png 480w, https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/1_hu_c47c138f91e9d9a4.png 1024w"
 loading="lazy"
 alt="ExampleSite Folder"
 class="gallery-image"
 data-flex-grow="153"
 data-flex-basis="367px"
->&lt;/p>
-&lt;p>Copy all (except README.md). To your main directory. Like this.&lt;/p>
-&lt;p>&lt;img src="https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/2.png"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;Copy all (except README.md). To your main directory. Like this.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/2.png"
 width="550"
 height="359"
-srcset="https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/2_huddcdc3da84bf7277b8696b36d1d0b712_24926_480x0_resize_box_3.png 480w, https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/2_huddcdc3da84bf7277b8696b36d1d0b712_24926_1024x0_resize_box_3.png 1024w"
+srcset="https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/2_hu_25422abcc074bb12.png 480w, https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/2_hu_8a651b8dc88164cb.png 1024w"
 loading="lazy"
 alt="Copy all on root folder"
 class="gallery-image"
 data-flex-grow="153"
 data-flex-basis="367px"
->&lt;/p>
-&lt;p>Open &lt;code>config.toml&lt;/code>. Edit everything you need, if there is anything you don’t need, just mark it with &lt;code>#&lt;/code>. The following example.&lt;/p>
-&lt;div class="highlight">&lt;div class="chroma">
-&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
-&lt;/span>&lt;span class="lnt">2
-&lt;/span>&lt;span class="lnt">3
-&lt;/span>&lt;span class="lnt">4
-&lt;/span>&lt;span class="lnt">5
-&lt;/span>&lt;span class="lnt">6
-&lt;/span>&lt;span class="lnt">7
-&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
-&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code class="language-toml" data-lang="toml">&lt;span class="nx">baseurl&lt;/span> &lt;span class="p">=&lt;/span> &lt;span class="s2">&amp;#34;/&amp;#34;&lt;/span>
-&lt;span class="nx">title&lt;/span> &lt;span class="p">=&lt;/span> &lt;span class="s2">&amp;#34;ledleledle&amp;#39;s Blog&amp;#34;&lt;/span>
-&lt;span class="c">#languageCode = &amp;#34;en&amp;#34;&lt;/span>
-&lt;span class="c">#DefaultContentLanguage = &amp;#34;en&amp;#34;&lt;/span>
-&lt;span class="nx">preserveTaxonomyNames&lt;/span> &lt;span class="p">=&lt;/span> &lt;span class="kc">true&lt;/span>
-&lt;span class="nx">theme&lt;/span> &lt;span class="p">=&lt;/span> &lt;span class="s2">&amp;#34;hugo.386&amp;#34;&lt;/span>
-&lt;span class="p">...&lt;/span>
-&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
-&lt;/div>
-&lt;/div>&lt;p>You can freely customize the information in &lt;code>config.toml&lt;/code> files. If you done, lets test the site by running this command.&lt;/p>
-&lt;div class="highlight">&lt;div class="chroma">
-&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
-&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
-&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code class="language-fallback" data-lang="fallback">hugo serve
-&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
-&lt;/div>
-&lt;/div>&lt;p>Open &lt;code>http://localhost:1313&lt;/code> in your browser.&lt;/p>
-&lt;p>&lt;img src="https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/3.png"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;Open &lt;code&gt;config.toml&lt;/code&gt;. Edit everything you need, if there is anything you don’t need, just mark it with &lt;code&gt;#&lt;/code&gt;. The following example.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;span class="lnt"&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-toml" data-lang="toml"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nx"&gt;baseurl&lt;/span&gt; &lt;span class="p"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;/&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nx"&gt;title&lt;/span&gt; &lt;span class="p"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;ledleledle&amp;#39;s Blog&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c"&gt;#languageCode = &amp;#34;en&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c"&gt;#DefaultContentLanguage = &amp;#34;en&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nx"&gt;preserveTaxonomyNames&lt;/span&gt; &lt;span class="p"&gt;=&lt;/span&gt; &lt;span class="kc"&gt;true&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nx"&gt;theme&lt;/span&gt; &lt;span class="p"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;hugo.386&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;...&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;You can freely customize the information in &lt;code&gt;config.toml&lt;/code&gt; files. If you done, lets test the site by running this command.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;hugo serve
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Open &lt;code&gt;http://localhost:1313&lt;/code&gt; in your browser.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/3.png"
 width="1238"
 height="571"
-srcset="https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/3_hu6c08e797c7ca4c347eb97aa0124f9e81_64840_480x0_resize_box_3.png 480w, https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/3_hu6c08e797c7ca4c347eb97aa0124f9e81_64840_1024x0_resize_box_3.png 1024w"
+srcset="https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/3_hu_58dff4d6c7003da7.png 480w, https://blog.leonprasetya.my.id/p/how-i-made-hugo-blog/3_hu_508d0888efac7b72.png 1024w"
 loading="lazy"
-alt="Tadaa&amp;hellip;!!!"
+alt="Tadaa…!!!"
 class="gallery-image"
 data-flex-grow="216"
 data-flex-basis="520px"
->&lt;/p>
-&lt;p>To add new content in your blog, simply running this command.&lt;/p>
-&lt;div class="highlight">&lt;div class="chroma">
-&lt;table class="lntable">&lt;tr>&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code>&lt;span class="lnt">1
-&lt;/span>&lt;/code>&lt;/pre>&lt;/td>
-&lt;td class="lntd">
-&lt;pre tabindex="0" class="chroma">&lt;code class="language-fallback" data-lang="fallback">hugo new post/new_article.md
-&lt;/code>&lt;/pre>&lt;/td>&lt;/tr>&lt;/table>
-&lt;/div>
-&lt;/div>&lt;p>Fill the content as you like, see an example of the writing on &lt;code>content&lt;/code> folder that you copied before.
-Next. I’ll post tutorial to &lt;a class="link" href="../host-website-hugo-di-github" >host it on Github Page&lt;/a>.&lt;/p>
-&lt;h1 id="outro">Outro&lt;/h1>
-&lt;p>Well thats it… If you’re facing a problem comments down bellow. See you in next tutorial.&lt;/p></description></item></channel></rss>
+&gt;
+&lt;/p&gt;
+&lt;p&gt;To add new content in your blog, simply running this command.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;hugo new post/new_article.md
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Fill the content as you like, see an example of the writing on &lt;code&gt;content&lt;/code&gt; folder that you copied before.
+Next. I’ll post tutorial to &lt;a class="link" href="../host-website-hugo-di-github" &gt;host it on Github Page&lt;/a&gt;.&lt;/p&gt;
+&lt;h1 id="outro"&gt;Outro&lt;/h1&gt;
+&lt;p&gt;Well thats it… If you’re facing a problem comments down bellow. See you in next tutorial.&lt;/p&gt;</description></item></channel></rss>
